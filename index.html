@@ -1,0 +1,1595 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#ffe8f1">
+
+<title>にゃーす♡くりにっく</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<style>
+
+* { box-sizing:border-box; }
+
+body {
+
+  margin:0;
+
+  min-height:100vh;
+
+  color:#91647a;
+
+  background:linear-gradient(145deg,#fff9fc,#ffe8f1,#fff4fa);
+
+  font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+
+}
+
+header {
+
+  text-align:center;
+
+  padding:30px 12px 20px;
+
+}
+
+.logo {
+
+  font-size:27px;
+
+  font-weight:900;
+
+  color:#e995b8;
+
+  text-shadow:2px 2px white;
+
+}
+
+.subtitle {
+
+  font-size:10px;
+
+  letter-spacing:4px;
+
+  color:#c994ac;
+
+  margin-top:5px;
+
+}
+
+main {
+
+  position:relative;
+
+  z-index:1;
+
+  width:92%;
+
+  max-width:460px;
+
+  margin:auto;
+
+  padding-bottom:35px;
+
+}
+
+.panel {
+
+  background:#ffffffed;
+
+  border:2px solid #f8cadd;
+
+  border-radius:23px;
+
+  padding:22px;
+
+  margin-bottom:17px;
+
+  box-shadow:0 5px 18px #e5b2c944;
+
+}
+
+h2 {
+
+  text-align:center;
+
+  color:#df91b2;
+
+  font-size:19px;
+
+  margin:0 0 17px;
+
+}
+
+p { line-height:1.8; }
+
+label {
+
+  display:block;
+
+  font-size:13px;
+
+  font-weight:bold;
+
+  margin-top:12px;
+
+}
+
+input,select,textarea {
+
+  width:100%;
+
+  padding:13px;
+
+  border:1px solid #efc2d5;
+
+  border-radius:12px;
+
+  background:#fffafd;
+
+  color:#895d72;
+
+  font-size:14px;
+
+  margin-top:7px;
+
+}
+
+textarea {
+
+  min-height:90px;
+
+  resize:vertical;
+
+}
+
+button {
+
+  border:0;
+
+  border-radius:30px;
+
+  padding:12px 17px;
+
+  background:#eca6c3;
+
+  color:white;
+
+  font-weight:bold;
+
+  font-size:13px;
+
+  cursor:pointer;
+
+  margin:4px 2px;
+
+}
+
+button:disabled {
+
+  opacity:.5;
+
+  cursor:not-allowed;
+
+}
+
+button.full {
+
+  display:block;
+
+  width:100%;
+
+  margin:14px 0 0;
+
+}
+
+button.sub { background:#cbaabb; }
+
+button.danger { background:#d58c9d; }
+
+.small {
+
+  font-size:11px;
+
+  color:#bd92a7;
+
+  text-align:center;
+
+}
+
+.hidden { display:none !important; }
+
+.notice {
+
+  background:#fff5f9;
+
+  border-left:4px solid #eda9c5;
+
+  border-radius:10px;
+
+  padding:13px;
+
+  margin:12px 0;
+
+  overflow-wrap:anywhere;
+
+}
+
+.notice p { font-size:13px; }
+
+hr {
+
+  border:0;
+
+  border-top:1px dashed #efc3d5;
+
+  margin:18px 0;
+
+}
+
+footer {
+
+  text-align:center;
+
+  padding:20px;
+
+  color:#c995ad;
+
+  font-size:11px;
+
+}
+
+/* 猫耳付き診察券 */
+
+.card-wrap {
+
+  padding-top:15px;
+
+  margin:25px 2px;
+
+}
+
+.card {
+
+  position:relative;
+
+  background:linear-gradient(140deg,#ffd9e9,#fff1f7,#f8c9dd);
+
+  border:3px solid white;
+
+  border-radius:24px;
+
+  padding:26px 17px 20px;
+
+  box-shadow:0 5px 18px #d991b655;
+
+}
+
+.ears {
+
+  position:absolute;
+
+  top:-20px;
+
+  left:0;
+
+  width:100%;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  padding:0 22px;
+
+  pointer-events:none;
+
+}
+
+.ear {
+
+  width:34px;
+
+  height:34px;
+
+  background:#ffc7df;
+
+  border:3px solid white;
+
+  border-radius:9px 25px 8px 25px;
+
+  transform:rotate(-15deg);
+
+}
+
+.ear:last-child {
+
+  transform:rotate(105deg);
+
+}
+
+.card-title {
+
+  color:#dc82a9;
+
+  font-size:23px;
+
+  font-weight:900;
+
+  text-align:center;
+
+  margin-bottom:13px;
+
+}
+
+.card-info {
+
+  background:#ffffffb8;
+
+  padding:13px;
+
+  border-radius:15px;
+
+  font-size:13px;
+
+  line-height:2.1;
+
+  overflow-wrap:anywhere;
+
+}
+
+.card-points {
+
+  text-align:center;
+
+  font-size:35px;
+
+  font-weight:900;
+
+  color:#dc80a6;
+
+  margin:12px 0 0;
+
+}
+
+.card-points small { font-size:13px; }
+
+.card-caption {
+
+  text-align:center;
+
+  font-size:10px;
+
+  color:#c48da8;
+
+}
+
+/* 背景アニメーション */
+
+.float-item {
+
+  position:fixed;
+
+  bottom:-40px;
+
+  z-index:0;
+
+  pointer-events:none;
+
+  animation:floatUp 10s linear forwards;
+
+  opacity:0;
+
+}
+
+@keyframes floatUp {
+
+  0% { transform:translateY(0) rotate(0); opacity:0; }
+
+  15% { opacity:.65; }
+
+  100% { transform:translateY(-115vh) rotate(40deg); opacity:0; }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">🐱 にゃーす♡くりにっく</div>
+
+  <div class="subtitle">♡ NYAAS CLINIC ♡</div>
+
+</header>
+
+<main>
+
+<!-- 読み込み -->
+
+<section id="loading" class="panel">
+
+  <h2>♡ 診察中 ♡</h2>
+
+  <p class="small" id="loadingText">カルテを確認しています……</p>
+
+</section>
+
+<!-- 会員登録 -->
+
+<section id="register" class="panel hidden">
+
+  <h2>♡ 新規会員登録 ♡</h2>
+
+  <p class="small">はじめまして！診察券を発行します 🩺</p>
+
+  <form id="registerForm">
+
+    <label>ご利用区分</label>
+
+    <select id="role" required>
+
+      <option value="">選択してください</option>
+
+      <option value="customer">🐱 お客さん</option>
+
+      <option value="cast">🎀 キャスト</option>
+
+    </select>
+
+    <label>お名前</label>
+
+    <input id="name" maxlength="30" required placeholder="お名前">
+
+    <label>ふりがな</label>
+
+    <input id="kana" maxlength="40" required placeholder="ふりがな">
+
+    <button class="full" id="registerButton" type="submit">
+
+      ♡ 診察券を発行する ♡
+
+    </button>
+
+  </form>
+
+  <button class="sub full" onclick="showAdminLogin()">
+
+    管理者入口 🩺
+
+  </button>
+
+</section>
+
+<!-- 会員ページ -->
+
+<section id="member" class="hidden">
+
+  <div class="panel">
+
+    <h2>♡ MY 診察券 ♡</h2>
+
+    <div class="card-wrap">
+
+      <div class="card">
+
+        <div class="ears">
+
+          <div class="ear"></div>
+
+          <div class="ear"></div>
+
+        </div>
+
+        <div class="card-title">🐾 診察券 🐾</div>
+
+        <div class="card-info">
+
+          <div>🏥 にゃーす♡くりにっく</div>
+
+          <div>お名前：<strong id="memberName"></strong></div>
+
+          <div>ふりがな：<span id="memberKana"></span></div>
+
+          <div>区分：<span id="memberRole"></span></div>
+
+        </div>
+
+        <div class="card-caption">♡ YOUR POINTS ♡</div>
+
+        <div class="card-points">
+
+          <span id="memberPoints">0</span>
+
+          <small>pt</small>
+
+        </div>
+
+        <div class="card-caption">ご来院ありがとうございます ♡</div>
+
+      </div>
+
+    </div>
+
+    <p class="small">あなた専用の診察券です ♡</p>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>♡ お知らせ ♡</h2>
+
+    <div id="memberNotices">読み込み中……</div>
+
+  </div>
+
+  <button class="sub full" onclick="showAdminLogin()">
+
+    管理者入口 🩺
+
+  </button>
+
+</section>
+
+<!-- 管理者ログイン -->
+
+<section id="adminLogin" class="panel hidden">
+
+  <h2>🔐 管理者ログイン</h2>
+
+  <form id="adminLoginForm">
+
+    <label>メールアドレス</label>
+
+    <input id="adminEmail" type="email" required>
+
+    <label>パスワード</label>
+
+    <input id="adminPassword" type="password" required>
+
+    <button class="full" id="adminLoginButton" type="submit">
+
+      ログイン
+
+    </button>
+
+  </form>
+
+  <button class="sub full" onclick="backToPage()">戻る</button>
+
+</section>
+
+<!-- 管理者ページ -->
+
+<section id="admin" class="hidden">
+
+  <div class="panel">
+
+    <h2>🩺 運営管理室</h2>
+
+    <p class="small">にゃーす♡くりにっく 管理者専用</p>
+
+    <button class="sub full" onclick="loadAdmin()">情報を更新</button>
+
+    <button class="danger full" onclick="adminLogout()">ログアウト</button>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>♡ 会員・ポイント管理 ♡</h2>
+
+    <div id="memberList">読み込み中……</div>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>♡ お知らせ編集 ♡</h2>
+
+    <form id="noticeForm">
+
+      <label>タイトル</label>
+
+      <input id="noticeTitle" maxlength="60" required>
+
+      <label>内容</label>
+
+      <textarea id="noticeBody" maxlength="1000" required></textarea>
+
+      <button class="full" type="submit">♡ 保存する ♡</button>
+
+      <button type="button" class="sub full" onclick="resetNoticeForm()">
+
+        新規作成
+
+      </button>
+
+    </form>
+
+    <hr>
+
+    <div id="adminNotices"></div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  ♡ NYAAS CLINIC ♡<br>
+
+  またのご来院をお待ちしております 🐾
+
+</footer>
+
+<script>
+
+// ==================================
+
+// 1. Firebase設定
+
+// ==================================
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyDRzFNBCF95UaZ7EkZQOo_9HqfLK39JRsU",
+
+  authDomain: "nyanclinic.firebaseapp.com",
+
+  projectId: "nyanclinic",
+
+  storageBucket: "nyanclinic.firebasestorage.app",
+
+  messagingSenderId: "24271287389",
+
+  appId: "1:24271287389:web:cdbe99c37cafd1b7de49b4",
+
+  measurementId: "G-SHKPSM7B7G"
+
+};
+
+// 会員用Firebase
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+const db = firebase.firestore();
+
+// 管理者専用の別Firebaseアプリ
+
+// 会員ログインを維持したまま管理者ログインできる
+
+const adminApp = firebase.initializeApp(
+
+  firebaseConfig,
+
+  "adminApp"
+
+);
+
+const adminAuth = adminApp.auth();
+
+const adminDb = adminApp.firestore();
+
+let currentUser = null;
+
+let currentMember = null;
+
+let editingNoticeId = null;
+
+let memberUnsubscribe = null;
+
+let memberNoticeUnsubscribe = null;
+
+let memberCheckToken = 0;
+
+let adminCheckToken = 0;
+
+let adminBusy = false;
+
+const $ = id => document.getElementById(id);
+
+// ==================================
+
+// 2. 共通処理
+
+// ==================================
+
+function show(id) {
+
+  ["loading","register","member","adminLogin","admin"]
+
+    .forEach(name => $(name).classList.add("hidden"));
+
+  $(id).classList.remove("hidden");
+
+}
+
+function showError(error) {
+
+  console.error(error);
+
+  alert(error.message || "エラーが発生しました。");
+
+}
+
+function stopMemberListeners() {
+
+  if (memberUnsubscribe) {
+
+    memberUnsubscribe();
+
+    memberUnsubscribe = null;
+
+  }
+
+  if (memberNoticeUnsubscribe) {
+
+    memberNoticeUnsubscribe();
+
+    memberNoticeUnsubscribe = null;
+
+  }
+
+}
+
+// ==================================
+
+// 3. 会員ログイン状態の確認
+
+// ==================================
+
+auth.onAuthStateChanged(async user => {
+
+  const token = ++memberCheckToken;
+
+  stopMemberListeners();
+
+  currentUser = user;
+
+  currentMember = null;
+
+  if (!user) {
+
+    show("loading");
+
+    try {
+
+      await auth.signInAnonymously();
+
+    } catch(error) {
+
+      showError(error);
+
+    }
+
+    return;
+
+  }
+
+  // 会員用認証は匿名ログインのみ
+
+  if (!user.isAnonymous) {
+
+    show("loading");
+
+    $("loadingText").textContent = "会員情報を確認しています……";
+
+    return;
+
+  }
+
+  show("loading");
+
+  try {
+
+    const ref = db.collection("members").doc(user.uid);
+
+    const doc = await ref.get();
+
+    if (token !== memberCheckToken) return;
+
+    if (!doc.exists) {
+
+      show("register");
+
+      return;
+
+    }
+
+    currentMember = doc.data();
+
+    if (
+
+      !["customer","cast"].includes(currentMember.role) ||
+
+      typeof currentMember.name !== "string" ||
+
+      typeof currentMember.kana !== "string"
+
+    ) {
+
+      throw new Error("会員情報に問題があります。運営にお問い合わせください。");
+
+    }
+
+    show("member");
+
+    renderMember();
+
+    // 自分の診察券だけリアルタイム更新
+
+    memberUnsubscribe = ref.onSnapshot(snapshot => {
+
+      if (snapshot.exists) {
+
+        currentMember = snapshot.data();
+
+        renderMember();
+
+      }
+
+    }, showError);
+
+    // お知らせのリアルタイム更新
+
+    loadMemberNotices();
+
+  } catch(error) {
+
+    if (token === memberCheckToken) showError(error);
+
+  }
+
+});
+
+// ==================================
+
+// 4. 会員登録
+
+// ==================================
+
+$("registerForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const button = $("registerButton");
+
+  button.disabled = true;
+
+  try {
+
+    if (!currentUser || !currentUser.isAnonymous) {
+
+      throw new Error("会員ログインの準備ができていません。");
+
+    }
+
+    const role = $("role").value;
+
+    const name = $("name").value.trim();
+
+    const kana = $("kana").value.trim();
+
+    if (!role || !name || !kana) {
+
+      throw new Error("すべて入力してください。");
+
+    }
+
+    await db.collection("members")
+
+      .doc(currentUser.uid)
+
+      .set({
+
+        role,
+
+        name,
+
+        kana,
+
+        points:0,
+
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+
+      });
+
+    alert("診察券を発行しました ♡");
+
+  } catch(error) {
+
+    showError(error);
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+// ==================================
+
+// 5. 診察券表示
+
+// ==================================
+
+function renderMember() {
+
+  if (!currentMember) return;
+
+  $("memberName").textContent = currentMember.name;
+
+  $("memberKana").textContent = currentMember.kana;
+
+  $("memberRole").textContent =
+
+    currentMember.role === "customer"
+
+      ? "🐱 お客さん"
+
+      : "🎀 キャスト";
+
+  $("memberPoints").textContent =
+
+    Number(currentMember.points) || 0;
+
+}
+
+// ==================================
+
+// 6. 管理者ログイン
+
+// ==================================
+
+function showAdminLogin() {
+
+  show("adminLogin");
+
+}
+
+function backToPage() {
+
+  if (adminAuth.currentUser) {
+
+    show("admin");
+
+  } else if (currentUser && currentMember) {
+
+    show("member");
+
+  } else if (currentUser) {
+
+    show("register");
+
+  } else {
+
+    show("loading");
+
+  }
+
+}
+
+$("adminLoginForm").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const button = $("adminLoginButton");
+
+  button.disabled = true;
+
+  try {
+
+    const email = $("adminEmail").value.trim();
+
+    const password = $("adminPassword").value;
+
+    // 会員用authには触れず管理者専用authでログイン
+
+    await adminAuth.signInWithEmailAndPassword(email,password);
+
+  } catch(error) {
+
+    showError(error);
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+// ==================================
+
+// 7. 管理者ログイン状態の確認
+
+// ==================================
+
+adminAuth.onAuthStateChanged(async user => {
+
+  const token = ++adminCheckToken;
+
+  if (!user) {
+
+    adminBusy = false;
+
+    if (currentMember) {
+
+      show("member");
+
+    } else if (currentUser) {
+
+      show("register");
+
+    } else {
+
+      show("loading");
+
+    }
+
+    return;
+
+  }
+
+  adminBusy = true;
+
+  show("loading");
+
+  $("loadingText").textContent = "管理者認証を確認しています……";
+
+  try {
+
+    const doc = await adminDb.collection("admins").doc(user.uid).get();
+
+    if (token !== adminCheckToken) return;
+
+    if (!doc.exists || doc.data().enabled === false) {
+
+      await adminAuth.signOut();
+
+      alert("管理者として登録されていません。");
+
+      return;
+
+    }
+
+    show("admin");
+
+    await loadAdmin();
+
+  } catch(error) {
+
+    if (token === adminCheckToken) {
+
+      showError(error);
+
+    }
+
+  } finally {
+
+    if (token === adminCheckToken) {
+
+      adminBusy = false;
+
+    }
+
+  }
+
+});
+
+// ==================================
+
+// 8. 管理者権限確認
+
+// ==================================
+
+async function verifyAdmin() {
+
+  const user = adminAuth.currentUser;
+
+  if (!user || user.isAnonymous) {
+
+    throw new Error("管理者ログインが必要です。");
+
+  }
+
+  const doc = await adminDb.collection("admins")
+
+    .doc(user.uid)
+
+    .get();
+
+  if (!doc.exists || doc.data().enabled === false) {
+
+    throw new Error("管理者権限がありません。");
+
+  }
+
+  return user;
+
+}
+
+// ==================================
+
+// 9. 管理者ログアウト
+
+// ==================================
+
+async function adminLogout() {
+
+  if (!confirm("管理者ページからログアウトしますか？")) return;
+
+  try {
+
+    await adminAuth.signOut();
+
+    // 会員用ログインはそのまま維持される
+
+  } catch(error) {
+
+    showError(error);
+
+  }
+
+}
+
+// ==================================
+
+// 10. 会員一覧
+
+// ==================================
+
+async function loadAdmin() {
+
+  if (adminBusy) return;
+
+  try {
+
+    await verifyAdmin();
+
+    const snap = await adminDb.collection("members").get();
+
+    const list = $("memberList");
+
+    list.innerHTML = "";
+
+    if (snap.empty) {
+
+      list.textContent = "登録会員はいません。";
+
+    }
+
+    snap.forEach(doc => {
+
+      const m = doc.data();
+
+      const box = document.createElement("div");
+
+      box.className = "notice";
+
+      const title = document.createElement("strong");
+
+      title.textContent = m.name || "名前未設定";
+
+      const info = document.createElement("p");
+
+      info.textContent =
+
+        (m.role === "customer" ? "🐱 お客さん" : "🎀 キャスト") +
+
+        "\nふりがな：" + (m.kana || "") +
+
+        "\n保有ポイント：" + (Number(m.points) || 0) + " pt";
+
+      const add = document.createElement("button");
+
+      add.textContent = "＋1";
+
+      add.onclick = () => changePoints(doc.id,1);
+
+      const subtract = document.createElement("button");
+
+      subtract.textContent = "－1";
+
+      subtract.onclick = () => changePoints(doc.id,-1);
+
+      const custom = document.createElement("button");
+
+      custom.textContent = "任意の変更";
+
+      custom.className = "sub";
+
+      custom.onclick = () => changeCustom(doc.id);
+
+      box.append(title,info,add,subtract,custom);
+
+      list.appendChild(box);
+
+    });
+
+    await loadAdminNotices();
+
+  } catch(error) {
+
+    showError(error);
+
+  }
+
+}
+
+// ==================================
+
+// 11. ポイント変更
+
+// ==================================
+
+async function changePoints(uid,delta) {
+
+  if (!confirm(
+
+    delta > 0 ? "1ポイント追加しますか？" : "1ポイント減算しますか？"
+
+  )) return;
+
+  await updatePoints(uid,delta);
+
+}
+
+async function changeCustom(uid) {
+
+  const value = prompt(
+
+    "追加・減算するポイント数を入力してください。\n例：10 または -5"
+
+  );
+
+  if (value === null) return;
+
+  if (!/^-?\d+$/.test(value.trim())) {
+
+    alert("数字を入力してください。");
+
+    return;
+
+  }
+
+  const delta = Number(value);
+
+  if (!Number.isSafeInteger(delta) || delta === 0) {
+
+    alert("0以外の有効な整数を入力してください。");
+
+    return;
+
+  }
+
+  await updatePoints(uid,delta);
+
+}
+
+async function updatePoints(uid,delta) {
+
+  try {
+
+    await verifyAdmin();
+
+    await adminDb.runTransaction(async transaction => {
+
+      const ref = adminDb.collection("members").doc(uid);
+
+      const doc = await transaction.get(ref);
+
+      if (!doc.exists) {
+
+        throw new Error("会員が見つかりません。");
+
+      }
+
+      const oldPoints = Number(doc.data().points) || 0;
+
+      const newPoints = oldPoints + delta;
+
+      if (newPoints < 0) {
+
+        throw new Error("ポイントが不足しています。");
+
+      }
+
+      transaction.update(ref,{points:newPoints});
+
+    });
+
+    alert("ポイントを更新しました ♡");
+
+    await loadAdmin();
+
+  } catch(error) {
+
+    showError(error);
+
+  }
+
+}
+
+// ==================================
+
+// 12. 会員向けお知らせ
+
+// ==================================
+
+function loadMemberNotices() {
+
+  memberNoticeUnsubscribe = db.collection("announcements")
+
+    .orderBy("createdAt","desc")
+
+    .onSnapshot(snap => {
+
+      const area = $("memberNotices");
+
+      area.innerHTML = "";
+
+      if (snap.empty) {
+
+        area.textContent = "現在お知らせはありません ♡";
+
+        return;
+
+      }
+
+      snap.forEach(doc => {
+
+        const n = doc.data();
+
+        const box = document.createElement("div");
+
+        box.className = "notice";
+
+        const title = document.createElement("strong");
+
+        title.textContent = "♡ " + n.title;
+
+        const body = document.createElement("p");
+
+        body.textContent = n.body;
+
+        const date = document.createElement("small");
+
+        date.textContent = n.createdAt?.toDate
+
+          ? n.createdAt.toDate().toLocaleDateString("ja-JP")
+
+          : "";
+
+        box.append(title,body,date);
+
+        area.appendChild(box);
+
+      });
+
+    },showError);
+
+}
+
+// ==================================
+
+// 13. 管理者のお知らせ編集
+
+// ==================================
+
+async function loadAdminNotices() {
+
+  await verifyAdmin();
+
+  const snap = await adminDb.collection("announcements")
+
+    .orderBy("createdAt","desc")
+
+    .get();
+
+  const area = $("adminNotices");
+
+  area.innerHTML = "";
+
+  if (snap.empty) {
+
+    area.textContent = "お知らせはありません。";
+
+    return;
+
+  }
+
+  snap.forEach(doc => {
+
+    const n = doc.data();
+
+    const box = document.createElement("div");
+
+    box.className = "notice";
+
+    const title = document.createElement("strong");
+
+    title.textContent = n.title;
+
+    const body = document.createElement("p");
+
+    body.textContent = n.body;
+
+    const edit = document.createElement("button");
+
+    edit.textContent = "編集";
+
+    edit.onclick = () => editNotice(doc.id,n.title,n.body);
+
+    const del = document.createElement("button");
+
+    del.textContent = "削除";
+
+    del.className = "danger";
+
+    del.onclick = () => deleteNotice(doc.id);
+
+    box.append(title,body,edit,del);
+
+    area.appendChild(box);
+
+  });
+
+}
+
+$("noticeForm").addEventListener("submit",async event => {
+
+  event.preventDefault();
+
+  try {
+
+    await verifyAdmin();
+
+    const data = {
+
+      title:$("noticeTitle").value.trim(),
+
+      body:$("noticeBody").value.trim()
+
+    };
+
+    if (!data.title || !data.body) {
+
+      throw new Error("タイトルと内容を入力してください。");
+
+    }
+
+    if (editingNoticeId) {
+
+      await adminDb.collection("announcements")
+
+        .doc(editingNoticeId)
+
+        .update(data);
+
+    } else {
+
+      data.createdAt =
+
+        firebase.firestore.FieldValue.serverTimestamp();
+
+      await adminDb.collection("announcements").add(data);
+
+    }
+
+    alert("お知らせを保存しました ♡");
+
+    resetNoticeForm();
+
+    await loadAdminNotices();
+
+  } catch(error) {
+
+    showError(error);
+
+  }
+
+});
+
+function editNotice(id,title,body) {
+
+  editingNoticeId = id;
+
+  $("noticeTitle").value = title;
+
+  $("noticeBody").value = body;
+
+  $("noticeTitle").scrollIntoView({behavior:"smooth"});
+
+}
+
+function resetNoticeForm() {
+
+  editingNoticeId = null;
+
+  $("noticeForm").reset();
+
+}
+
+async function deleteNotice(id) {
+
+  if (!confirm("このお知らせを削除しますか？")) return;
+
+  try {
+
+    await verifyAdmin();
+
+    await adminDb.collection("announcements")
+
+      .doc(id)
+
+      .delete();
+
+    alert("削除しました。");
+
+    await loadAdminNotices();
+
+  } catch(error) {
+
+    showError(error);
+
+  }
+
+}
+
+// ==================================
+
+// 14. 背景アニメーション
+
+// ==================================
+
+const decorations = ["♡","🎀","୨୧","💗","♡"];
+
+setInterval(() => {
+
+  const item = document.createElement("div");
+
+  item.className = "float-item";
+
+  item.textContent =
+
+    decorations[Math.floor(Math.random()*decorations.length)];
+
+  item.style.left = Math.random()*95 + "%";
+
+  item.style.fontSize = (15+Math.random()*15) + "px";
+
+  item.style.animationDuration = (8+Math.random()*5) + "s";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(),14000);
+
+},1000);
+
+</script>
+
+</body>
+
+</html>
